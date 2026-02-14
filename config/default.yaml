@@ -1,0 +1,110 @@
+# Synthetic Dataset Generation Configuration
+# ============================================
+
+# Synthesizer settings
+synthesizer:
+  # LLM model for generating questions and answers
+  # Use OpenAI model names (e.g., "gpt-4o", "gpt-4o-mini") or a custom DeepEvalBaseLLM
+  model: "gpt-4o"
+  # Run generation asynchronously for faster processing
+  async_mode: true
+  # Maximum number of parallel generation tasks
+  max_concurrent: 50
+  # Track API token costs (only works with native OpenAI models)
+  cost_tracking: true
+
+# Source material settings
+source:
+  # Paths to documents for golden generation (supports .txt, .pdf, .docx, .md)
+  document_paths:
+    - "data/sample_docs/sample.txt"
+  # OR provide pre-chunked contexts directly (overrides document_paths if set)
+  # contexts:
+  #   - ["Context chunk 1 text...", "Context chunk 2 text..."]
+  #   - ["Another context group..."]
+
+# Golden generation settings
+generation:
+  # Whether to generate expected answers along with questions
+  include_expected_output: true
+  # Maximum number of goldens to create per context chunk
+  max_goldens_per_context: 2
+
+# Context construction settings (used when generating from documents)
+context_construction:
+  # Embedding model for context similarity (default: OpenAI text-embedding-3-small)
+  # embedder: null
+  # Token chunk size when splitting documents
+  chunk_size: 1024
+  # Token overlap between consecutive chunks
+  chunk_overlap: 0
+  # Max/min number of context groups per document
+  max_contexts_per_document: 3
+  min_contexts_per_document: 1
+  # Max/min number of chunks per context group
+  max_context_length: 3
+  min_context_length: 1
+  # Minimum quality score for generated contexts (0.0 - 1.0)
+  context_quality_threshold: 0.5
+  # Minimum similarity threshold for context grouping (0.0 - 1.0)
+  context_similarity_threshold: 0.0
+  # Maximum retries for context quality checks
+  max_retries: 3
+
+# Quality filtration settings
+filtration:
+  # Minimum quality score for generated inputs (0.0 - 1.0)
+  synthetic_input_quality_threshold: 0.5
+  # Maximum retries to improve input quality
+  max_quality_retries: 3
+
+# Evolution settings (controls diversity of generated questions)
+evolution:
+  # Number of evolution rounds to apply
+  num_evolutions: 1
+  # Weights for each evolution type (must sum to ~1.0)
+  evolutions:
+    reasoning: 0.143
+    multicontext: 0.143
+    concretizing: 0.143
+    constrained: 0.143
+    comparative: 0.143
+    hypothetical: 0.143
+    in_breadth: 0.143
+
+# Styling settings (customize the generated content style)
+styling:
+  # Optional scenario description to guide generation
+  # scenario: "Customer support interactions for an e-commerce platform"
+  # Optional task description
+  # task: "Answer questions about shipping and returns"
+  # Optional input format hint
+  # input_format: "Short natural language questions"
+  # Optional expected output format hint
+  # expected_output_format: "Concise factual answers"
+
+# Conversation simulation settings (optional)
+conversation:
+  enabled: false
+  # Maximum parallel conversation simulations
+  max_concurrent: 5
+  # Language for generated conversations
+  language: "English"
+  # Number of turns per simulated conversation
+  num_turns: 5
+  # Model for playing the user role in simulations
+  # simulator_model: "gpt-4o"
+
+# Export settings
+export:
+  # Output format: "json", "csv", or "jsonl"
+  format: "json"
+  # Output directory for saved datasets
+  directory: "output"
+  # Optional file name (auto-generated with timestamp if null)
+  # file_name: null
+
+  # Confident AI cloud push (requires CONFIDENT_API_KEY)
+  push_to_cloud: false
+  # Dataset alias on Confident AI
+  # dataset_alias: "my-synthetic-dataset"
